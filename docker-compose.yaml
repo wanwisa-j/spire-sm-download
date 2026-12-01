@@ -1,0 +1,15 @@
+services:
+  spire-sm-download:
+    build: .
+    image: spire-sm-download:local
+    # run as the calling user so files on NFS belong to them (set by download.sh)
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    env_file:
+      - path: .env
+        required: false   # missing key -> the job exits 3 with a clear message instead of compose failing
+    environment:
+      # .env may name a host path in DATA_DIR; inside the container it is always /data
+      - DATA_DIR=/data
+    volumes:
+      - .:/app:ro
+      - ${SM_DATA_DIR:?set SM_DATA_DIR (host path that receives spire/<product>/nc/...)}:/data

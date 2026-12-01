@@ -1,0 +1,11 @@
+# secrets and local data never go in git
+.env
+data/
+test-output/
+# the unmodified Glue script (contains a hardcoded API key) stays out of this repo
+original/
+__pycache__/
+.pytest_cache/
+*.nc
+*.part
+.spire_sm.lock
