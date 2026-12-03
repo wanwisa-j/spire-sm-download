@@ -1,0 +1,18 @@
+# Backstage catalog entity (source file only; registering it in Backstage is a separate step).
+# NOTE: `owner` copies the sibling pipelines' team and is an assumption; confirm before registering.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: spire-sm-download
+  title: Spire soil-moisture download
+  description: >
+    Downloads Spire soil-moisture NetCDF (d-hssm, d-essm, d-mssm and their nrt variants,
+    Thailand) from the Spire API into NFS, in Docker on server 89, scheduled by the GIP
+    orchestrator. Replaces the AWS Glue job and the S3 to NFS mirror.
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: wanwisa-j/spire-sm-download
+spec:
+  type: data-pipeline
+  lifecycle: experimental
+  owner: geospatial-intelligence-platform-team

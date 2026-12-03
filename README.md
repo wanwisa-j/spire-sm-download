@@ -32,6 +32,9 @@ Same layout as `/fs8/cloud_archive/spire` (the old mirror). Files fetched here a
 | `MAX_LOOKBACK_DAYS` / `RESUME_OVERLAP_DAYS` | `170` / `3` | |
 | `SM_PRODUCTS` (env of `download.sh`) | all 6 | space-separated subset |
 
+## Docs
+See [`docs/README.md`](docs/README.md) (architecture, operations, decision record) and `CLAUDE.md` for the working rules.
+
 ## Tests
 `python3 -m pytest tests` (fake API session; no network).
 
